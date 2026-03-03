@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Tienda Mixta</title>
+    <style>
+        /* Estilos Generales */
+        :root {
+            --color-basico: #e8f5e9;
+            --color-basico-borde: #4caf50;
+            --color-hogar: #e3f2fd;
+            --color-hogar-borde: #2196f3;
+            --color-lujo: #f3e5f5;
+            --color-lujo-borde: #9c27b0;
+            --texto-oscuro: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: var(--texto-oscuro);
+        }
+
+        /* Encabezado */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Títulos de Sección */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Estilos específicos por categoría */
+        .cat-basicos {
+            background-color: var(--color-basico);
+            border-bottom: 4px solid var(--color-basico-borde);
+            color: #1b5e20;
+        }
+
+        .cat-hogar {
+            background-color: var(--color-hogar);
+            border-bottom: 4px solid var(--color-hogar-borde);
+            color: #0d47a1;
+        }
+
+        .cat-lujo {
+            background-color: var(--color-lujo);
+            border-bottom: 4px solid var(--color-lujo-borde);
+            color: #4a148c;
+        }
+
+        /* Grilla de Productos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjetas de Producto */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid #ccc;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Bordes de color según categoría */
+        .card.basico { border-color: var(--color-basico-borde); }
+        .card.hogar { border-color: var(--color-hogar-borde); }
+        .card.lujo { border-color: var(--color-lujo-borde); }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #d32f2f;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #555;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="imagenes.css">
+</head>
+
+<body>
+    <div class="carrito">
+        <h3>🛒 Carrito</h3>
+        <ul id="carrito-lista"></ul>
+        <div class="carrito-total">
+            Total: <span id="carrito-total">$0</span>
+        </div>
+    </div>
+    <script src="carrito.js"></script>    
+
+    <header>
+        <h1>Tienda Mixta General</h1>
+        <p>Todo lo que necesitas, desde lo básico hasta el lujo.</p>
+    </header>
+
+    <div class="container">
+
+        <h2 class="section-title cat-basicos">Productos de Canasta Básica y Aseo</h2>
+        <div class="product-grid">
+            
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Arroz (1 libra)</div>
+                    <div class="card-price">$2.000</div>
+                    <div class="card-desc">Arroz de excelente calidad, ideal para preparar comidas nutritivas.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Pan alineado (unidad)</div>
+                    <div class="card-price">$500</div>
+                    <div class="card-desc">Pan fresco, suave y esponjoso, perfecto para el desayuno.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Cubeta de huevos</div>
+                    <div class="card-price">$16.000</div>
+                    <div class="card-desc">Huevos frescos y de buena calidad, fuente importante de proteína.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Shampoo</div>
+                    <div class="card-price">$20.000</div>
+                    <div class="card-desc">Limpieza profunda y cuidado para todo tipo de cabello.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Crema facial</div>
+                    <div class="card-price">$45.000</div>
+                    <div class="card-desc">Hidratación intensiva para mantener la piel suave y saludable.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Bloqueador solar</div>
+                    <div class="card-price">$35.000</div>
+                    <div class="card-desc">Protección alta contra rayos UV, ideal para el uso diario.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Pasta dental</div>
+                    <div class="card-price">$10.000</div>
+                    <div class="card-desc">Brinda limpieza profunda y protección contra caries.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+              <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Panela</div>
+                    <div class="card-price">$2.500</div>
+                    <div class="card-desc">Panela natural, perfecta para preparar bebidas tradicionales como aguapanela o para endulzar de forma más natural. Económica y rendidora.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+             <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">libra de lentejas</div>
+                    <div class="card-price">$3.000</div>
+                    <div class="card-desc">Grano nutritivo y accesible, rico en proteína vegetal y hierro. Ideal para una alimentación balanceada y económica.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+              <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Aceite (1L)</div>
+                    <div class="card-price">$9.000</div>
+                    <div class="card-desc">Aceite vegetal de buena calidad, esencial para la preparación de alimentos diarios.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+               <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Toallas femeninas</div>
+                    <div class="card-price">$4.000</div>
+                    <div class="card-desc">Producto de higiene esencial que ofrece protección, comodidad y seguridad durante el día.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+              <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Gel Antibacterial (Llavero)</div>
+                    <div class="card-price">$10.000</div>
+                    <div class="card-desc">Presentación práctica para llevar a cualquier lugar, garantizando higiene sin necesidad de agua.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+             <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Papel Higienico (Paquete x4)</div>
+                    <div class="card-price">$8.000</div>
+                    <div class="card-desc">Producto esencial para el hogar, suave y resistente.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+
+            <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Jabón de baño</div>
+                    <div class="card-price">$3.000</div>
+                    <div class="card-desc">Jabón corporal que limpia y refresca la piel.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+        </div>
+
+         <div class="card basico">
+                <div class="card-body">
+                    <div class="card-title">Perfume de marca hombre</div>
+                    <div class="card-price">$2.500.000</div>
+                    <div class="card-desc">Atrévete a ser el centro. Tu esencia, tu legado.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+        </div>
+  <!-- Categoría 2: Hogar y Bienes de Valor -->
+        <h2 class="section-title cat-hogar">Vivienda, Transporte, Cuidado Personal
+        y electrodomesticos</h2>
+        <div class="product-grid">
+
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Televisor 32 pulgadas</div>
+                    <div class="card-price">$1.200.000</div>
+                    <div class="card-desc">Pantalla LED HD, ideal para habitaciones o espacios pequeños.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Televisor 65 pulgadas</div>
+                    <div class="card-price">$8.500.000</div>
+                    <div class="card-desc">Smart TV 4K Ultra HD para una experiencia de cine en casa.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Nevera inteligente</div>
+                    <div class="card-price">$12.000.000</div>
+                    <div class="card-desc">Tecnología Inverter con pantalla táctil y conexión Wi-Fi.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Nevera normal</div>
+                    <div class="card-price">$1.800.000</div>
+                    <div class="card-desc">Sistema de enfriamiento tradicional, eficiente y espaciosa.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Juego de ollas básicas</div>
+                    <div class="card-price">$100.000</div>
+                    <div class="card-desc">Set de 3 piezas esenciales para cocinas que inician.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Juego de ollas estándar</div>
+                    <div class="card-price">$800.000</div>
+                    <div class="card-desc">Aluminio de alta resistencia, incluye 5 piezas con tapas.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Juego de ollas de marca</div>
+                    <div class="card-price">$3.000.000</div>
+                    <div class="card-desc">Acero inoxidable quirúrgico, calidad premium para chefs.</div>
+                    <a href="#" class="btn">Agregar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Alquiler casa sencilla</div>
+                    <div class="card-price">$700.000 /mes</div>
+                    <div class="card-desc">Vivienda básica en sector accesible.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+             <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Alquiler casa en conjunto clase media</div>
+                    <div class="card-price">$1.750.000 /mes</div>
+                    <div class="card-desc">Vivienda moderna en sector seguro vigilado 24/7.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+             <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Casa de lujo</div>
+                    <div class="card-price">$12.000.000.000</div>
+                    <div class="card-desc">Vivienda de lujo en sector privilegiado en usaquen.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+             <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Apartamento de lujo</div>
+                    <div class="card-price">$15.550.000 /mes</div>
+                    <div class="card-desc">Apartamento de lujo ubicado en la zona norte.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+
+             <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Casa a la venta</div>
+                    <div class="card-price">$550.000.000</div>
+                    <div class="card-desc">Casa moderna ubicada en la zona centro sur - el tunal</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Carro usado (2010)</div>
+                    <div class="card-price">$25.000.000</div>
+                    <div class="card-desc">Vehículo funcional de segunda mano.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Moto 150cc</div>
+                    <div class="card-price">$7.000.000</div>
+                    <div class="card-desc">Motocicleta económica y práctica.</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+            <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Carro ultimo modelo(2026)</div>
+                    <div class="card-price">$220.000.000</div>
+                    <div class="card-desc">Vehículo de ultimo cilindraje 0km</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+              <div class="card hogar">
+                <div class="card-body">
+                    <div class="card-title">Camioneta de alta gama</div>
+                    <div class="card-price">$950.000.000</div>
+                    <div class="card-desc">Camioneta de la mejor calidad 4x4</div>
+                    <a href="#" class="btn">Consultar</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="metodos-pago">
+   <h2>Métodos de Pago</h2>
+    <ul>
+        <li onclick="seleccionarPago(this)">Efectivo</li>
+        <li onclick="seleccionarPago(this)">Tarjeta</li>
+        <li onclick="seleccionarPago(this)">Transferencia electrónica</li>
+        <li onclick="seleccionarPago(this)">Cheques</li>
+        <li onclick="seleccionarPago(this)">Bancos virtuales</li>
+        <li onclick="seleccionarPago(this)">Bancos físicos</li>
+    </ul>
+
+    <p id="metodo-seleccionado">Ninguno seleccionado</p>
+</div>
+   <footer>
+        <p>&copy; 2024 Tienda Mixta - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
